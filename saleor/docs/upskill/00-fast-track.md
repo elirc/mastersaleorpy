@@ -10,7 +10,7 @@ This is the weekend path: enough to run the repo thoughtfully, trace one importa
 
 ## Install, Run, Test
 
-These commands come from [CONTRIBUTING.md](../../CONTRIBUTING.md#L21-L76) and [pyproject.toml](../../pyproject.toml#L113-L161). In this shell, `uv` was not installed, so they are **inferred from repo config**, not fully executed here.
+These commands come from [CONTRIBUTING.md](../../CONTRIBUTING.md#L20-L131) and [pyproject.toml](../../pyproject.toml#L157-L196). In this shell, `uv` was not installed, so they are **inferred from repo config**, not fully executed here.
 
 ```bash
 cd .devcontainer
@@ -40,8 +40,8 @@ uv run pytest --reuse-db saleor/graphql/checkout/tests/mutations/test_checkout_c
 ## First 10 Files To Open
 
 1. [README.md](../../README.md) - product identity and repo boundaries.
-2. [CONTRIBUTING.md](../../CONTRIBUTING.md#L21-L76) - local setup and testing expectations.
-3. [pyproject.toml](../../pyproject.toml#L1-L161) - dependencies and `poe` commands.
+2. [CONTRIBUTING.md](../../CONTRIBUTING.md#L20-L251) - local setup and testing expectations.
+3. [pyproject.toml](../../pyproject.toml#L1-L196) - dependencies and `poe` commands.
 4. [saleor/settings.py](../../saleor/settings.py#L86-L153) - runtime defaults and DB setup.
 5. [saleor/urls.py](../../saleor/urls.py#L17-L23) - main public endpoint.
 6. [saleor/graphql/views.py](../../saleor/graphql/views.py#L85-L170) - request handling.

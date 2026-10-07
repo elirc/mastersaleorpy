@@ -9,7 +9,7 @@ Use webhook delivery and discuss when delivery persistence is enough vs when an 
 Self-grade: strong answer discusses retries and duplication.
 
 ## Kata 3: Split A Large Module
-Target: [saleor/graphql/checkout/mutations/checkout_create.py](../../saleor/graphql/checkout/mutations/checkout_create.py#L211-L560)
+Target: [saleor/graphql/checkout/mutations/checkout_create.py](../../../saleor/graphql/checkout/mutations/checkout_create.py#L211-L560)
 Self-grade: strong answer names seams by invariant, not by arbitrary line count.
 
 ## Kata 4: Improve Type Safety

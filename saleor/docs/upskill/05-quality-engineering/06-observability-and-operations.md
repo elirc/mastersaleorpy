@@ -2,10 +2,10 @@
 
 ## What Exists In Repo
 
-- request/GraphQL tracing and metrics in [saleor/graphql/views.py](../../saleor/graphql/views.py#L221-L283)
-- traced transactions in [saleor/core/tracing.py](../../saleor/core/tracing.py#L10-L16)
+- request/GraphQL tracing and metrics in [saleor/graphql/views.py](../../../saleor/graphql/views.py#L221-L283)
+- traced transactions in [saleor/core/tracing.py](../../../saleor/core/tracing.py#L10-L16)
 - webhook observability package under `saleor/webhook/observability/`
-- Sentry and telemetry config in [saleor/settings.py](../../saleor/settings.py#L839-L889)
+- Sentry and telemetry config in [saleor/settings.py](../../../saleor/settings.py#L839-L889)
 
 ## How Would I Know This Broke?
 

@@ -61,3 +61,11 @@ Failure reason: `uv` not installed in this shell.
 - No Postgres/Redis-backed integration tests were run in this pass.
 - Some subsystem conclusions are representative rather than exhaustive due to repo size.
 
+## Status 2026-10-06 (static re-verification)
+
+- The checkout now lives at `C:\Users\Owner\Desktop\claiufe\mastersaleorpy\saleor`, inside a workspace backup repo whose only commit is "Back up Desktop workspace snapshot". There are no tags, so `git describe --tags --abbrev=0` no longer succeeds here.
+- Every `path#Lx-Ly` anchor in this curriculum was re-checked against the snapshot. Code anchors in `saleor/` still landed on the described code. Every `CONTRIBUTING.md` and `pyproject.toml` anchor had drifted (e.g. `poe` tasks now sit at `pyproject.toml` L157-L196 after the `[tool.uv.exclude-newer-package]` block was added) and has been corrected.
+- All links in the module subfolders used `../../` and resolved to `docs/`, not the repo root. They now use `../../../`.
+- Confirmed findings: the gift card migration task diverges from the `AGENTS.md` data-migration rules; unknown webhook event types are skipped silently, not rejected.
+- Pytest defaults (`-n auto`, `--ds=saleor.tests.settings`, `--disable-socket`) live in `setup.cfg` `[tool:pytest]`, not in `pyproject.toml`.
+- Still not executed: no installs, test runs, or servers in this pass.

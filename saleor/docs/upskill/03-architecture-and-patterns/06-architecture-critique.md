@@ -2,19 +2,20 @@
 
 ## Strong Design Choices
 
-1. Public contract discipline around GraphQL descriptions, permissions, and modular schema composition: [saleor/graphql/api.py](../../saleor/graphql/api.py#L92-L145), [saleor/graphql/core/fields.py](../../saleor/graphql/core/fields.py#L43-L65).
-2. Concurrency-aware checkout path with deliberate locking order: [saleor/checkout/utils.py](../../saleor/checkout/utils.py#L200-L216).
-3. Async extension model that keeps slow integration work off request path: [saleor/app/tasks.py](../../saleor/app/tasks.py#L21-L63), [saleor/webhook/transport/asynchronous/transport.py](../../saleor/webhook/transport/asynchronous/transport.py#L85-L147).
-4. Search indexing strategy that acknowledges scale: [saleor/product/models.py](../../saleor/product/models.py#L182-L185), [saleor/product/search.py](../../saleor/product/search.py#L52-L75).
+1. Public contract discipline around GraphQL descriptions, permissions, and modular schema composition: [saleor/graphql/api.py](../../../saleor/graphql/api.py#L92-L145), [saleor/graphql/core/fields.py](../../../saleor/graphql/core/fields.py#L43-L65).
+2. Concurrency-aware checkout path with deliberate locking order: [saleor/checkout/utils.py](../../../saleor/checkout/utils.py#L200-L216).
+3. Async extension model that keeps slow integration work off request path: [saleor/app/tasks.py](../../../saleor/app/tasks.py#L21-L63), [saleor/webhook/transport/asynchronous/transport.py](../../../saleor/webhook/transport/asynchronous/transport.py#L85-L147).
+4. Search indexing strategy that acknowledges scale: [saleor/product/models.py](../../../saleor/product/models.py#L182-L185), [saleor/product/search.py](../../../saleor/product/search.py#L52-L75).
 
 ## Confirmed Risks
 
-1. Some orchestration-heavy mutations are large and can become change magnets, especially checkout creation: [saleor/graphql/checkout/mutations/checkout_create.py](../../saleor/graphql/checkout/mutations/checkout_create.py#L341-L560).
-2. Multi-DB read routing introduces freshness complexity that contributors can easily misunderstand: [saleor/settings.py](../../saleor/settings.py#L123-L153).
+1. Some orchestration-heavy mutations are large and can become change magnets, especially checkout creation: [saleor/graphql/checkout/mutations/checkout_create.py](../../../saleor/graphql/checkout/mutations/checkout_create.py#L341-L560).
+2. Multi-DB read routing introduces freshness complexity that contributors can easily misunderstand: [saleor/settings.py](../../../saleor/settings.py#L123-L153).
 
 ## Hypotheses / Investigate
 
-1. The gift card data migration task is simpler than the stricter locking/batching guidance in repository instructions. Evidence: [saleor/giftcard/migrations/tasks/saleor3_22.py](../../saleor/giftcard/migrations/tasks/saleor3_22.py#L8-L10). Hypothesis: this may be acceptable due to low complexity, but it should not become a copied pattern without review.
+1. The gift card data migration task is simpler than the stricter locking/batching guidance in repository instructions. Evidence: [saleor/giftcard/migrations/tasks/saleor3_22.py](../../../saleor/giftcard/migrations/tasks/saleor3_22.py#L8-L11). Hypothesis: this may be acceptable due to low complexity, but it should not become a copied pattern without review.
+   - Status 2026-10-06: the divergence itself is confirmed. Line 11 is a single `GiftCard.objects.filter(search_index_dirty=False).update(search_index_dirty=True)`; the task rules in [AGENTS.md](../../../AGENTS.md#L156-L172) ask for 1000-row batches, `select_for_update` through `lock_objects`, and `.delay()` self-chaining. Whether it matters in production (gift card table size) is still unverified.
 2. Some deprecated/legacy code paths may still influence mutation complexity and review burden. Evidence: deprecation language in product and checkout files.
 
 ## If I Owned The Repo For 3 Months

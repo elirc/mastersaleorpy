@@ -10,7 +10,7 @@
 
 ## Commit Message Guidance
 
-Follow the repository guidance in [CONTRIBUTING.md](../../CONTRIBUTING.md#L343-L360): short imperative subject, optional body, one logical concern per commit.
+Follow the repository guidance in [CONTRIBUTING.md](../../../CONTRIBUTING.md#L620-L639): short imperative subject, optional body, one logical concern per commit.
 
 ## When To Write An RFC
 
